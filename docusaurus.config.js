@@ -86,10 +86,10 @@ const config = {
           alt: 'Logo Polish VACC',
           src: 'img/logo-plvacc.svg',
         },
-        items: [
-            {to: '/', label: 'Baza wiedzy', position: 'left'},
-            {to: '/blog', label: 'Blog', position: 'left'},
-        ],
+        //items: [
+        //    {to: '/', label: 'Baza wiedzy', position: 'left'},
+        //    {to: '/blog', label: 'Blog', position: 'left'},
+        // ],
       },
       footer: {
         style: 'dark',
