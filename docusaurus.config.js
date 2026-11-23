@@ -102,10 +102,6 @@ const config = {
                 href: 'https://plvacc.pl/',
               },
               {
-                label: 'E-learning platform',
-                href: 'https://plvacc.pl/',
-              },
-              {
                 label: 'CORE vACC',
                 href: 'https://cv.plvacc.pl/',
               },
@@ -129,7 +125,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Polish VACC Knowledgebase`,
+        copyright: `Copyright © ${new Date().getFullYear()} Polish VACC`,
       },
       prism: {
         theme: prismThemes.github,
