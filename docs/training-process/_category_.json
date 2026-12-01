@@ -1,0 +1,8 @@
+{
+  "label": "Proces szkolenia",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Przedstawienie procesu szkolenia vATC w PLVACC, od zgłoszenia kandydata aż do zakończenia szkolenia i uzyskania uprawnień."
+  }
+}

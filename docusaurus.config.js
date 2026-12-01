@@ -86,10 +86,10 @@ const config = {
           alt: 'Logo Polish VACC',
           src: 'img/logo-plvacc.svg',
         },
-        items: [
-            {to: '/', label: 'Baza wiedzy', position: 'left'},
-            {to: '/blog', label: 'Blog', position: 'left'},
-        ],
+        //items: [
+        //    {to: '/', label: 'Baza wiedzy', position: 'left'},
+        //    {to: '/blog', label: 'Blog', position: 'left'},
+        // ],
       },
       footer: {
         style: 'dark',
@@ -99,10 +99,6 @@ const config = {
             items: [
               {
                 label: 'Website',
-                href: 'https://plvacc.pl/',
-              },
-              {
-                label: 'E-learning platform',
                 href: 'https://plvacc.pl/',
               },
               {
@@ -129,7 +125,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Polish VACC Knowledgebase`,
+        copyright: `Copyright © ${new Date().getFullYear()} Polish VACC`,
       },
       prism: {
         theme: prismThemes.github,
