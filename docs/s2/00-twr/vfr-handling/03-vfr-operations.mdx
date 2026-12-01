@@ -1,33 +1,19 @@
 ---
 sidebar_label: 'Typowe operacje VFR'
 ---
+# Typowe operacje VFR
+
+Loty VFR wykonywane są z bardzo wielu powodów. Od turystyki i chęci przemieszczania się, poprzez szkolenie, zarobkowy przewóz towarów i ludzi, niesienie pomocy, aż do prac lotniczych takich jak inspekcja infrastruktury z powietrza czy zrzut szczepionek dla lisów. Mogą również odbywać się na bardzo różnorodnych statkach powietrznych: samolotach, szybowcach, motolotniach, paralotniach, balonach, sterowcach. Ze względu na charakterystykę ruchu na VATSIM artykuł ten skupi się jednak na typowych operacjach VFR wykonywanych przez samoloty.
+
+## Operacje na pasie
+
+Loty po kręgu i wielokrotne operacje na pasie są podstawowym elementem szkolenia lotniczego. Kontroler ruchu lotniczego zarządza ruchem w kręgu tak, aby zapewnić bezpieczeństwo operacji. Zasady 
 
 
-# Krąg nadlotniskowy
+* konwojer (*touch and go*) oznacza lądowanie z natychmiastowym startem, bez pełnego zatrzymania statku powietrznego na drodze startowej
+* niski przelot (*low pass*) oznacza lot nad drogą startową na niskiej wysokości, w konfiguracji do lądowania, ale bez przyziemienia
+* *stop and go* lądowanie, zatrzymanie się na drodze startowej i ponowny start
 
-Krąg nadlotniskowy (_ang. aerodrome traffic circuit, traffic pattern_) to standardowa, ustalona trasa lotu wokół lotniska, którą wykonują statki powietrzne podczas przygotowania do lądowania lub po starcie, gdy pozostają w rejonie lotniska (np. loty szkolne, ćwiczenie lądowań). 
-
-![traffic pattern](assets/01-traffic-pattern.png)
-
-Źródło: Okólnik doradczy ULC 6.08.2010
-
-Głównym zadaniem kręgu nadlotniskowego jest uporządkowanie ruchu w rejonie lotniska.
-
-
-
-obsluga ruchu w kregu
-traffic info (radarowe/nieradarowe)
-praktyczne sugestie - lepiej oczekiwanie w downwindzie niz wydluzanie prostej
-
-
-krag krotki/niski/dwuzakretowy
-
-
-### krąg niestandardowy
-babice, okęcie
-
-
-### Operacje na pasie
 
 low pass/low approach/touch and go/full stop/stop and go
 low pass szybszy niz konwojer
@@ -35,19 +21,47 @@ low pass szybszy niz konwojer
 opcja - oznacza kazde z powyzszych, uzywac z rozwaga
 imitacje - 
 
-### Wlot i wylot z CTR
+### Wlot, wylot i przelot przez CTR
 
+Na wielu lotniskach opublikowane są standardowe trasy VFR, a piloci powinni wykorzystywać je przy planowaniu lotów. Należy jednak pamiętać, że kontroler może w miarę możliwości i sytuacji ruchowej zezwolić na lot VFR poza opublikowanymi trasami.
 
+> **PILOT:** 
 
+Przed wlotem do CTR pilot musi uzyskać zezwolenie kontroli ruchu lotniczego. Brak uzyskania takiego zezwolenia jest jednoznaczny z zakazem wlotu do CTR przez statek powietrzny.
 
-## Separacja z innym ruchem
+> **PILOT:** Kraków wieża, SPABC, w dolocie do punktu I.<br/>
+> **ATC:** SPABC, Kraków wieża, zidentyfikowany, zezwalam na wlot do CTR, wykonuj I, Z, nie wyżej niż 2000ft altitude, QNH1013, informacja A.
+
+Przy wylocie z CTR należy zakończyć służbę kontroli ruchu lotniczego z podaniem przyczyny:
+
+> **ATC:** SPABC, Kraków wieża, opuszczasz CTR, słuzba kontroli ruchu lotniczego zakończona.
 
 
 ## Zmiana zasad lotu
 
-## typowe operacje
+### przejście z lotu VFR do lotu IFR
 
-strefa, kręgi, imitacje
+Przy przejściu z lotu VFR do lotu IFR należy upewnić się, że spełnione zostaną wszystkie wymagania które stawia się lotom IFR:
+* Wymagane przewyższenie nad przeszkodami. Można to osiągnąć poprzez wznoszenie ponad MSA (*minimum sector altitude*) lub AMA (*area minimum altitude*)
+* Odpowiednia trasa
+* Aktualizacja planu lotu - zmiana zasad z V na I oraz przydzielenie odpowiedniego squawku
+
+### przejście z lotu IFR od lotu VFR
+
+Zgodnie z SERA.5015.C statek powietrzny w locie IFR może przejść do lotu VFR powiadamiając organ ATC oraz podając zmiany, jakie mają być wprowadzone do bieżącego planu lotu. 
+
+> **PILOT:** Kraków Tower, SPABC, established ILS 25, request cancel IFR and proceed Z next O at 2000ft. <br/>
+> **ATC:** SPABC, Kraków Tower, confirm in VMC?<br/>
+> **PILOT:** Affirm. <br/>
+> **ATC:** SPABC, roger, IFR cancelled at 46, proceed Z next O, not higher than 2000ft altitude.
+
+
+
+## lot w strefie szkolnej 
+
+Pilot może poprosić o lot w strefie szkolnej w celu przeprowadzenia treningu z podstawowych manewrów, takich jak lot po prostej, zakręty, esowanie, przeciągnięcia itd. W zależności od manewrów może prosić o zajęcie przedziału wysokości (ćwiczenie zakrętów z dużym przechyleniem czy przeciągnięć będzie powodować zmiany wysokości) W takim wypadku można zezwolić pilotowi zająć przedział wysokości. Należy pamiętać, że jeśli przedział wykracza poza zakres dostępny w CTR, nalezy takie zezwolenie skoordynować z kontrolerem APP. Jeśli APP jest offline, to nie można udzielać zezwoleń poza swoją przestrzenią.
+
+> **ATC:** "SPABC, wieża, zezwalam na lot w strefie między punktami A, B i C w przedziale 1500-2500ft altitude, zgłoś zakończenie"
 
 ## Niestandardowe operacje
 
@@ -55,7 +69,3 @@ base training
 
 
 hems - odnośnik do odpowiedniego artykułu
-
-## AFIS
-
-podstawowe roznice, frazeologia fis, informacja o ruchu, nie wydaje sie instrukcji i zezwolen a jedynie sugeruje
