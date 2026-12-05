@@ -88,7 +88,7 @@ W depeszach meteorologicznych (np. METAR, TAF) kierunek i prędkość wiatru zap
 - **25012G22KT** – wiatr z kierunku 250 stopni o sile 12 węzłów, w porywach do 22 węzłów;
 - **25010KT 190V300** - wiatr z kierunku 250 stopni o sile 10 węzłów, zmienny od 190 do 300 stopni;
 - **VRB03KT** – wiatr o zmiennym kierunku i sile 3 węzłów;
-- **VRB01KT** (i słabszy) - traktowany jako **cisza**.
+- **00000KT** - traktowany jako **cisza** (wind **calm**).
 
 ### Wpływ operacyjny
 
