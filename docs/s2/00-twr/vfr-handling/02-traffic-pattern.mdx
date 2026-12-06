@@ -8,7 +8,7 @@ Krąg nadlotniskowy (_ang. aerodrome traffic circuit, traffic pattern_) to stand
 
 ## Krąg standardowy
 
-Typowy czterozakrętowy krąg nadlotniskowy składa się z szeregu konkretnie nazywanych pozycji, tak aby ułatwić pilotom wzajemną komunikację i zachowanie świadomości sytuacyjnej. Nazwy pozycji:
+Typowy czterozakrętowy krąg nadlotniskowy składa się z szeregu konkretnie nazywanych pozycji, tak aby ułatwić pilotom wzajemną komunikację i zachowanie świadomości sytuacyjnej. Dla celów planowania ruchu można założyć, że czas wykonania standardowego kręgu przez statek powietrzny wynosi około 6 minut. Nazwy pozycji:
 
 1. Po starcie (_ang. upwind_)
 1. Po pierwszym (_ang. crosswind_)
@@ -31,7 +31,11 @@ Krąg dwuzakrętowy to skrócona wersja kręgu, w której zamiast czterech zakr�
 
 ## Krąg niestandardowy
 
-Krąg niestandardowy to krąg, który odbiega kształtem od typowego prostokąta. Dokładny kształt podyktowany jest czynnikami w otoczeniu lotniska, takimi jak względy bezpieczeństwa, ukształtowanie terenu czy dostępna przestrzeń powietrzna. Dokładne instrukcje wykonywania takiego kręgu opublikowane będą zawsze w AIP. Typowym przykładem lotniska z niestandardowym kręgiem jest lotnisko Warszawa-Babice (EPBC), gdzie kształt kręgu wytyczony jest nad dużymi arteriami drogowymi, aby zminimalizować uciążliwość hałasu dla mieszkańców okolicznych osiedli. Jest w zwiazku z tym obszerniejszy i jego wykonanie zajmuje około 10 minut. 
+Krąg niestandardowy to krąg, który odbiega kształtem od typowego prostokąta. Dokładny kształt podyktowany jest czynnikami w otoczeniu lotniska, takimi jak względy bezpieczeństwa, ukształtowanie terenu czy dostępna przestrzeń powietrzna. Dokładne instrukcje wykonywania takiego kręgu opublikowane będą zawsze w AIP. 
+
+### Warszawa-Babice (EPBC)
+
+Typowym przykładem lotniska z niestandardowym kręgiem jest lotnisko Warszawa-Babice (EPBC), gdzie kształt kręgu wytyczony jest nad dużymi arteriami drogowymi, aby zminimalizować uciążliwość hałasu dla mieszkańców okolicznych osiedli. Jest w zwiazku z tym obszerniejszy i jego wykonanie zajmuje około 10 minut. 
 
 
 
@@ -41,6 +45,8 @@ import epbc from './/assets/02-epbc-traffic-pattern.png';
 
 *Źródło: AIP VFR, AD 4 EPBC 3-1, 14.05.2026*
 
+### Warszawa-Okęcie (EPWA)
+
 Przeciwnym wypadkiem jest lotnisko Warszawa-Okęcie, gdzie krąg nadlotniskowy skraca się, aby zminimalizować czas lotu ruchu VFR. W tym przypadku krąg nie ma dokładnie wytyczonej trasy, ale nakłada się limit na to, w którym miejscu należy wykonać zakręt na pozycję base. Dla łatwiejszej identyfikacji z powietrza wyznaczają ulice: Aleja Krakowska i trasa S79.
 
 import epwa from './/assets/03-epwa-traffic-pattern.png';
@@ -48,6 +54,9 @@ import epwa from './/assets/03-epwa-traffic-pattern.png';
 <img src={epwa} alt="EPWA" style={{width: 500}} />
 
 *Źródło: AIP IFR, AD 2 EPWA 13-3, 14.05.2026*
+
+
+### Żar (EPZR)
 
 Innym ciekawym przykładem jest lotnisko Żar koło Żywca. Ze względu na umiejscowienie pasa startowego na zboczu góry krąg lotniskowy nie jest opublikowany. Wszystkie starty odbywają się na kierunku 22 (w dół zbocza), a lądowania na kierunku 04 (pod górę). Zarządzający lotniskiem publikuje jedynie procedury startu i lądowania, z którymi można zapoznać się w instrukcji operacyjnej lotniska opublikowanej na stronie [Górskiej Szkoły Szybowcowej AP "ŻAR"](https://gsszar.pl/wp-content/uploads/2026/11/IOL-1.pdf)
 
@@ -62,19 +71,56 @@ Kontroler ruchu lotniczego decyduje o tym, czy statki powietrzne będą wykonywa
 * osiągi statków powietrznych w kręgu
 * bieżąca sytuacja ruchowa
  
-Warto wziąć też pod uwagę perspektywę dowódcy statku powietrznego. Pilot samolotu przeważnie siedzi w lewym fotelu, ma w związku z tym dużo lepsze pole widzenia w lewą stronę, a co za tym idzie - będzie mu łatwiej wykonywac lewe kręgi. Pilot śmigłowca za to pilotuje maszynę z prawego fotela, więc sytuacja będzie odwrotna.  
+Warto wziąć też pod uwagę perspektywę dowódcy statku powietrznego. Pilot samolotu przeważnie siedzi w lewym fotelu, ma w związku z tym dużo lepsze pole widzenia w lewą stronę, a co za tym idzie - będzie mu łatwiej wykonywac lewe kręgi. Pilot śmigłowca za to pilotuje maszynę z prawego fotela, więc sytuacja będzie odwrotna.
+
+Przy większej liczbie samolotów (o podobnych osiągach) _teoretycznie_ lepiej sprawdza się sytuacja, w której wszyscy piloci latają po tym samym kręgu. Przy odpowiedniej informacji o ruchu i poziomie przygotowania oraz świadomości sytuacyjnej pilotów taki krąg reguluje się niejako samoistnie. Piloci zachowują odpowiednie odstępy do poprzednika, gdy ruchu robi się więcej, to krąg naturalnie się rozszerza. Gdy samolotów zostaje mniej, sytuacja się odwraca. W środowisku symulowanym trzeba jednak wziąć pod uwagę kilka innych czynników. Obserwowanie innego ruchu na płaskim monitorze nie daje benefitów zapewnianych przez nasze oczy. Pilotom ciężej jest ocenić odległość, nie ma poczucia perspektywy. Dodatkowo dochodzą okazjonalne sytuacje, gdy piloci ze względów technicznych nie widzą w swoim symulatorze innego statku powietrznego. Biorąc pod uwagę wszystkie czynniki, każdy kontroler powinien sam ocenić na bazie swojego doświadczenia, który styl prowadzenia ruchu bardziej mu odpowiada. 
+
+Sytuacja wygląda inaczej jeśli w kręgu latają samoloty o zdecydowanie różnych osiągach. W takim przypadku warto rozważyć trzymanie takich statków powietrznych w przeciwnych kręgach. Na przykładzie Krakowa należy też wziać pod uwagę kształt CTRu - szybki statek powietrzny (czy to TBM9, C295 czy B737) prawdopodobnie nie zmieści południowego kręgu do pasa 25 w granicach przestrzeni kontrolowanej, powinien w związku z tym otrzymać polecenie wykonywania kręgów północnych.  
 
 ### informowanie o ruchu
 
+Podchodzące statki powietrzne w locie IFR powinny być informowane o ruchu VFR w kręgu, ruchu oczekującym w pobliżu lotniska lub wykonującym lot w pobliżu sektora podejścia i odlotu po nieudanym podejściu. 
+Wszystkim statkom powietrznym wykonującym loty po kręgu należy udzielać informacji o ruchu oraz kolejności do lądowania lub operacji. 
+Poniżej przedstawiono przykładowe sytuacje ruchowe oraz odpowiednie informacje dla pilotów
+
+**Instrukcja wejścia w krąg**
+
+![krag przyklad 1](assets/05-traffic-pattern-1.png)
+
+> **TWR:** SPABC, wejdź w prawy krąg do pasa 25, kolejność 2, poprzednik C152 w pozycji prawy z wiatrem. <br/>
+> **TWR:** SPABC, join right circuit runway 25, number 2, preceeding traffic is C152 in right downwind.
 
 
-wejdz w lewy prawy, kolejnosc do progu,
-- poprzednik typ, pozycja
-- poprzednik c152 w prawym base
-- wejdz w prawy krag jako nr 2, poprzednik 737 na 2 mili, wykonuj z uwaga na turbulencje w sladzie, poprzednik kategoria srednia
+**Informacja o ruchu w kręgu**
+
+![krąg przykład 2](assets/05-traffic-pattern-2.png)
+
+> **PILOT:** Wieża, SPABC, prawy z wiatrem do pasa 25. <br/>
+> **ATC:** SPABC, wieża, kolejność 2, poprzednik C152, prawy base.
+
+> **PILOT:** Tower, SPABC, right downwind runway 25. <br/>
+> **ATC:** SPABC, tower, number 2, preceding traffic is C152 on right base.
+
+**Informacja o ruchu na prostej** 
+ 
+![krag przyklad 3](assets/05-traffic-pattern-3.png)
+
+> **PILOT:** Wieża, SPABC, prawy z wiatrem do pasa 25. <br/>
+> **ATC:** SPABC, wieża, poprzednik B737 na prostej 25, zgłoś z widocznością. <br/>
+> **PILOT:** Wieża, SPABC, obserwuję poprzednika. <br/>
+> **ATC:** SPABC, wieża, kolejność 2, kontynuuj z uwagą na turbulencję w śladzie, poprzednik kategoria średni. <br/>
+
+> **PILOT:** SPABC, right downwind runway 25. <br/>
+> **ATC:** SPABC, preceding traffic B737 on final runway 25, report in sight. <br/>
+> **PILOT:** Traffic in sight, SPABC <br/>
+> **ATC:** SPABC, continue as number 2, caution wake turbulence, preceding traffic medium. <br/>
+
+
 
 
 ### opóźnianie
+
+
 
 - wykonaj orbite
 - wydluz z wiatrem (o 30 sekund)
