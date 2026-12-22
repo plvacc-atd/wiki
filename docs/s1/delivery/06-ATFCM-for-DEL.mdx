@@ -1,5 +1,6 @@
 # Monitorowanie i zarządzanie przepływem ruchu lotniczego
 
+__Ten artykuł jest jedynie skrótem artykułu ATFCM. Jeśli chcesz się dowiedzieć więcej, zajrzyj do [artykułu o ATFCM](to-do)__
 Zarządzanie przepływem ruchu lotniczego zaczyna się już na poziomie **Delivery**. Dobry kontroler rozumiejący procesy zarządzania przepływem jest w stanie bardzo odciążyć kontrolera Ground (GND) oraz Tower (TWR). Do zadań kontrolera należy nie tylko wydawanie zezwoleń, przydzielanie kodów transpondera, ale także monitorowanie ruchu na lotnisku, ale także stosowanie się do ograniczeń wprowadzanych poprzez sloty. Wprowadza to dużo, często niezrozumiałych dla pilotów, terminów i procedur. 
 W rzeczywistości cały proces planowania i zarządzania jest złożony z 4 faz: Strategic Flow Management (7 lub więcej dni przed dniem operacji), Pre-Tactical Flow Management (6 dni przed dniem operacji), Tactical Flow Management (w dniu operacji) oraz Post-Operations Flow Management (po zakończeniu operacji). Z racji specyfiki ruchu na VATSIM w pełni funkcjonuje jedynie faza Tactical, która jest realizowana przez kontrolerów oraz system ATFCM (vIFF); wykorzystuje się też analizę ruchu po eventach lub większych natężeniach ruchu, by lepiej planować kolejne wydarzenia czy zarządzać ruchem.
 
@@ -89,7 +90,7 @@ Pamiętaj, że CTOT jest elementem zezwolenia na lot, jeśli został przydzielon
 > **ATC:** LOT123, SLOT (czas) <br/>
 > **ATC:** LOT123, SLOT (time)
 
-Gdy nastąpi zmiana slotu (__slot revision__) odpowiednio musisz zmienić docelowy czas wypychania samolotu. Warto też poinformować pilota o zmianie, na wypadek gdyby nie śledził panelu VDGS. Tak samo należy postąpić w przypadku anulowaniu slota (__slot cancelled__).
+Gdy nastąpi zmiana slotu (__slot revision__) odpowiednio musisz zmienić swój docelowy czas wypychania samolotu. Warto też poinformować pilota o zmianie, na wypadek gdyby nie śledził panelu VDGS. Tak samo należy postąpić w przypadku anulowaniu slota (__slot cancelled__).
 
 SRM:
 > **ATC:** LOT123, poprawiony slot (czas)<br/>

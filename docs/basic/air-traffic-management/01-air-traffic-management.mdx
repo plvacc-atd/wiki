@@ -47,40 +47,12 @@ Warto rozróżnić pojęcia służby kontroli ruchu lotniczego od organu kontrol
 - organ kontroli ruchu lotniczego oznacza konkretną jednostkę, która implementuje przepisy ustanowione dla danej słuzby oraz specyficzne dla siebie procedury lokalne, np. Kraków Wieża, Poznań Zbliżanie
 :::
 
-## Zarządzanie przepływem ruchu lotniczego
-
-> **Zarządzanie przepływem ruchu lotniczego** (_Air traffic flow management, ATFM_): Służba ustanowiona w celu przyczyniania się do bezpiecznego, uporządkowanego i szybkiego przepływu ruchu lotniczego poprzez zapewnianie wykorzystania w maksymalnym stopniu pojemności ATC i aby wielkość tego ruchu była zgodna z pojemnością deklarowaną przez właściwy organ ATS.
-
-Najprościej mówiąc służba ATFM odpowiada za zapewnienienie maksymalnej przepustowości systemu ATM oraz niedopuszczanie do przekroczenia pojemności sektorowych, a co za tym idzie do niebezpiecznego przeciążenia pracą kontrolerów ruchu lotniczego. W rzeczywistości system jest centralnie sterowany z Brukseli, gdzie swoją siedzibę ma Network Manager Operations Centre (NMOC) - jednostka odpowiedzialna za zarządzenie przepływem ruchu lotniczego w Europie. To właśnie ta służba odpowiada za regulowanie odlotów statków powietrznych poprzez przydzielanie slotów (_Calculated Take Off Time, CTOT_). Innymi metodami regulowania ruchu są między innymi _rerouting_ (proponowanie alternatywnych tras omijających przeciążone sektory) czy _level capping_ (ograniczanie dostępnych poziomów przelotowych). Z innych ciekawych zadań wymienić można:
-- opracowywanie scenariuszy mitygujących dla wydarzeń generujących duże natężenie ruchu lotniczego w krótkim czasie, takich jak wydarzenia sportowe czy imprezy masowe
-- zarządzanie przepływem ruchu w przypadku wydarzeń losowych, takich jak awarie infrastruktury czy zjawiska pogodowe
-- współpraca z krajowymi organami zapewniającymi służby ruchu lotniczego w celu optymalizacji struktur przestrzeni powietrznej i dopasowanie do potoków ruchu lotniczego
-
-W każdej jednostce zapewniającej służby ruchu lotniczego istnieje stanowisko Flow Managera (FMP), który odpowiada, we współpracy z NMOC, za regulacje przepływu ruchu lotniczego w danym sektorze. Może on wykorzystywać podane wyżej narzędzia, by zapewnić jak najwyższą płynność ruchu w przestrzeni, którą zarządza.
-
-![Wykres obrazujący ruch lotniczy w FIR EPWW. fot. PAŻP](assets/07-CHMI.png)
-
-Dużo ciekawych informacji (w tym aktualne restrykcje i poziom obciążenia poszczególnych sektorów) można znaleźć na stronie [Network Manager Operations Center](https://www.public.nm.eurocontrol.int/PUBPORTAL/gateway/spec/index.html) - organu ATFM działającego z ramienia Eurocontrol i sprawującego nadzór nad europejską przestrzenią powietrzną.
-
-### Zarządzanie przepływem ruchu lotniczego na VATSIM
-Na Vatsim ATFM działa w zdecydowanie bardziej ograniczonej formie, ale jest w fazie bardzo dynamicznego rozwoju. Odpowiada za to system znany jako [vIFF](https://viffsys.com/). Do inicjatywy zapoczątkowanej przez Rogera Puiga dołączyło już wiele państw europejskich, w tym Polska, oraz z pozostałych części świata, jak Hongkong czy Zjednoczone Emiraty Arabskie. Dzięki temu systemowi Air Traffic Flow and Capacity Management (ATFCM) jest możliwe wdrożenie ograniczeń przepustowości dla aktywnych sektorów, regulowanie ruchu poprzez przydzielanie slotów CTOT, aktywne monitorowanie natężenia ruchu w przestrzeni powietrznej nad Europą oraz na poszczególnych lotniskach.
-
-:::info
-Zarządzanie ruchem lotniczym dzieli się na dwa poziomy: lotniskowy (ACDM, patrz niżej) i powietrzny (ATFCM). Za poziom lotniskowy odpowiada w PLVACC [plugin CDM](https://github.com/rpuig2001/CDM), a za poziom przestrzenny system vIFF.
-
-**ACDM** (_Airport Collaborative Decision Making_) jest systemem lokalnym działającym w ramach jednego lotniska. Jego celem jest przede wszystkim poprawa przewidywalności operacji poprzez wymianę precyzyjnych czasów (TOBT, TSAT, TTOT) między wszystkimi podmiotami zaangażowanymi w daną operację lotniczą (przewoźnik, handling, kontrola ruchu lotniczego czy zarządzający lotniskiem)
-
-**ATFCM** działa w skali międzynarodowej. W przypadku wystąpienia utrudnień lub przewidywanych przekroczeń pojemności sektorowych reguluje ruch między innymi przez przydzielanie czasów CTOT. Wynika z tego, że czas CTOT może otrzymać statek powietrzny odlatujący z lotniska, na którym nie funkcjonuje system ACDM.
-:::
-
-Więcej o zarządzaniu przepływem ruchu w praktyce znajdziesz w rozdziale [Monitorowanie i zarządzanie przepływem ruchu lotniczego](/docs/s1/delivery/06-ATFCM.mdx)
-
 ## Zarządzanie przestrzenią powietrzną
 
 Ostatnim elementem systemu ATM jest zarządzanie przestrzenią powietrzną (_Airspace management, ASM_). Głównym celem ASM jest projektowanie i zarządzanie elementami przestrzeni powietrznej tak, aby sprostać wymaganiom użytkowników, tych cywilnych, jak i wojskowych. Do pogodzenia są więc bardzo różne, czasem wykluczające się wymagania. Przykładowo, liniom lotniczym będzie zależało na istnieniu ściśle regulowanej, a przez to bezpiecznej i efektywnej przestrzeni sprzyjającej prowadzeniu działalności biznesowej, w tym na możliwie najkrótszych i najbardziej bezpośrednich trasach. Lotnictwo ogólne (General Aviation) będzie z kolei zainteresowane jak najszerszym i możliwie nieskrępowanym dostępem do przestrzeni powietrznej, łatwością planowania lotów oraz ograniczeniem stref wymagających specjalnych zezwoleń. Wojsko natomiast potrzebuje regularnego dostępu do rozległych, rezerwowanych na wyłączność stref umożliwiających prowadzenie ćwiczeń, lotów szkoleniowych i operacji wymagających manewrów niekompatybilnych z ruchem cywilnym (np. lotów z dużymi prędkościami, na małych wysokościach czy z użyciem uzbrojenia). 
 Cel ten osiąga się przez tak zwane elastyczne zarządzanie przestrzenią powietrzną. Poza stałymi elementami, które funkcjonują permanentnie (np. TMA Warszawa), dostępnych jest szereg struktur aktywowanych okresowo w odpowiedzi na zapotrzebowanie użytkowników. Przykładem mogą być warunkowe drogi lotnicze (aktywne według ustalonego harmonogramu), przestrzenie zarezerwowane na pokazy lotnicze czy ćwiczenia wojskowe.
 
-Na Vatsim w vFIR Warszawa ASM ma charakter statyczny i ogranicza się do cyklicznego aktualizowania stałych elementów przestrzeni zgodnie z realnie wprowadzanymi zmianami. Nie symuluje się elastycznych struktur aktywowanych doraźnie, takich jak przykładowo strefy segregowane (_Temporary Segregated Area, TSA_) czy strefy czasowo rezerwowane (Temporary Reserved Area, TRA).
+Na VATSIM w vFIR Warszawa ASM ma charakter mieszany. Dzięki pewnym narzędziom, nie ogranicza się tylko do cyklicznego aktualizowania stałych elementów przestrzeni zgodnie z realnie wprowadzanymi zmianami, ale symuluje się też elastyczne struktur aktywowanych doraźnie, takich jak przykładowo strefy segregowane (_Temporary Segregated Area, TSA_) czy strefy czasowo rezerwowane (Temporary Reserved Area, TRA).
 
 
 ## Źródła
