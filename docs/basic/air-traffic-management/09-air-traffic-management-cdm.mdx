@@ -1,0 +1,11 @@
+### Standardowa ścieżka - CDM
+
+Po wpisaniu EOBT w planie lotu, system automatycznie wykorzystuje je jako TOBT. Tak jak wcześniej zostało to wspomniane, w panelu VDGS pilot może zaktualizować swój czas gotowości, co zostanie w chwilę zaktualizowane też na liście kontrolera. Jest on punktem wyjściowym do wszystkich kalkulacji systemu ACDM.
+
+W najprostszym przypadku, TOBT = TSAT. Oznacza to, że samolot bez opóźnień może na 5 minut przed poprosić o uruchamianie silników. Następnie system na podstawie stanowiska postojowego samolotu automatycznie przydziela mu zdefiniowany czas kołowania. Dzięki temu dokonuje się następująca kalkulacja: TTOT = TOBT/TSAT + TAXI TIME. 
+
+Jeśli czas TTOT będzie taki sam jak innego samolotu, wtedy system automatycznie przesunie odlot na kolejny dostępny "slot" odlotowy względem przepustowości pasa. Jeżeli nastąpi taki ruch, wtedy cały proces dzieje się w drugą stronę i teraz na podstawie nowego TTOT i czasu kołowania kalkulowany jest TSAT, który będzie później niż TOBT: TSAT = TTOT - TAXI TIME. Podobnie się dzieje w przypadku, gdy samolot ma przydzielonego slota: TSAT = CTOT - TAXI TIME. System automatycznie będzie manipulować czasami TSAT dla samolotów, by wykorzystać maksymalnie przepustowość pasa względem popytu ruchu.
+
+Pilot powinien zgłosić gotowość maksymalnie do TSAT +5 minut, a kontroler odnotować to na liście używając przycisku READY STARTUP. Plugin automatycznie przypisze ASRT. Jeśli samolot ma ustawiony READY STARTUP i ASRT, to nawet na TSAT +7 nie będzie zawieszony. Takie opóźnienie może wynikać z zatłoczenia drogi kołowania i braku możliwości wypychania lub innych względów, jednak powinno się unikać takich sytuacji.
+
+Po uruchomieniu silników, samolot kołuje do pasa. Może się zdarzyć, że przyjedzie do pasa przez TTOT, jednak nie wpływa to w żaden sposób na status jego lotu i może startować. Jedynym wyjątkiem jest slot, o którym niżej.

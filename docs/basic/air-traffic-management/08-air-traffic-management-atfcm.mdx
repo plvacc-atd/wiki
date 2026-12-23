@@ -56,6 +56,9 @@ Czas, w którym załoga poprosiła kontrolera o uruchamianie silników. Załoga 
 **ASAT** (__Actual Start-Up Approval Time__) - rzeczywisty czas zezwolenia na uruchamianie.
 Faktyczny czas wydania zezwolenia na uruchamianie przez kontrolera. Może aktualizować prognozę czasu startu samolotu.
 
+**AOBT** (__Actual Off-Block Time__) - rzeczywisty czas opuszczenia stanowiska.
+W związku z róznym stanem przygotowań pilotów do wypychania i faktycznym rozpoczęciem wypychania, czas zezwolenia może się od niego różnić. Mimo, że samolot dostał zezwolenie 3 minuty wcześniej, pilot może dopiero teraz zaczynać wypychanie, gdyż w czasie prośby o wypychanie nie był na nie gotowy jeszcze.
+
 **ETD** (__Esitmated Time of Departure__) - przewidywany czas odlotu.
 Przewidywany czas odlotu bazuje się na STD. Zazwyczaj jest to ETD = STD + czas kołowania, jednak może się to zmienić w wyniku przydzielenia slotu, procedury odladzania i innych sytuacji ruchowych.
 
@@ -110,18 +113,6 @@ Standardowo po wpisaniu EOBT system kalkuluje ETOT na podstawie danych danego lo
 
 Pilot powinien zgłosić gotowość do opuszczenia stanowiska w takim czasie, by zmieścić się w okienku ETD +/- 10 minut. Oczywiście trzeba wziąć w tym wszystkim pod uwagę czas wypychania i kołowania. Na większości polskich lotnisk średni czas wypychania i kołowania wynosi 10 minut. Korzystając z tego, można przyjąć, że okienko EOBT +/- 10 minut jest odpowiednie na wydanie zezwolenia na wypychanie lub wykołowanie ze stanowiska. W rzeczywistości to okienko jest EOBT +/- 15 minut, jednak ze względu na różnice w innych krajach europejskich, zostało to na VATSIM uproszczone do 10 minut.
 
-### Standardowa ścieżka - CDM
-
-Po wpisaniu EOBT w planie lotu, system automatycznie wykorzystuje je jako TOBT. Tak jak wcześniej zostało to wspomniane, w panelu VDGS pilot może zaktualizować swój czas gotowości, co zostanie w chwilę zaktualizowane też na liście kontrolera. Jest on punktem wyjściowym do wszystkich kalkulacji systemu ACDM.
-
-W najprostszym przypadku, TOBT = TSAT. Oznacza to, że samolot bez opóźnień może na 5 minut przed poprosić o uruchamianie silników. Następnie system na podstawie stanowiska postojowego samolotu automatycznie przydziela mu zdefiniowany czas kołowania. Dzięki temu dokonuje się następująca kalkulacja: TTOT = TOBT/TSAT + TAXI TIME. 
-
-Jeśli czas TTOT będzie taki sam jak innego samolotu, wtedy system automatycznie przesunie odlot na kolejny dostępny "slot" odlotowy względem przepustowości pasa. Jeżeli nastąpi taki ruch, wtedy cały proces dzieje się w drugą stronę i teraz na podstawie nowego TTOT i czasu kołowania kalkulowany jest TSAT, który będzie później niż TOBT: TSAT = TTOT - TAXI TIME. Podobnie się dzieje w przypadku, gdy samolot ma przydzielonego slota: TSAT = CTOT - TAXI TIME. System automatycznie będzie manipulować czasami TSAT dla samolotów, by wykorzystać maksymalnie przepustowość pasa względem popytu ruchu.
-
-Pilot powinien zgłosić gotowość maksymalnie do TSAT +5 minut, a kontroler odnotować to na liście używając przycisku READY STARTUP. Plugin automatycznie przypisze ASRT. Jeśli samolot ma ustawiony READY STARTUP i ASRT, to nawet na TSAT +7 nie będzie zawieszony. Takie opóźnienie może wynikać z zatłoczenia drogi kołowania i braku możliwości wypychania lub innych względów, jednak powinno się unikać takich sytuacji.
-
-Po uruchomieniu silników, samolot kołuje do pasa. Może się zdarzyć, że przyjedzie do pasa przez TTOT, jednak nie wpływa to w żaden sposób na status jego lotu i może startować. Jedynym wyjątkiem jest slot, o którym niżej.
-
 ### Slot - co wtedy?
 
 Nierzadko w godzinach wieczornych zdarza się, że niektóre sektory przestrzeni stają się przeciążone przez za duży popyt ruchu przez nie. Pilot otrzymuje wtedy SAM, a w kolumnie CTOT pojawi się czas, który staje się od teraz świętością. Warto w tym wypadku polecić pilotowi śledzenie panelu VDGS, by otrzymywał na bieżąco aktualizacje dotyczące swojego odlotu.
@@ -140,6 +131,8 @@ SLC:
 > **ATC:** LOT123, slot anulowany, zgłoś gotowość<br/>
 > **ATC:** LOT123, slot cancelled, report ready
 
+Jeśli pilot zgłosi gotowość do wypychania wcześniej niż CTOT, kontroler może wysłać REA (__REAdy to depart message__). Ta wiadomość zgłasza systemowi, że pilot czeka na poprawę slota. Dzięki niej slot nie może być gorszy, a jedynie ten sam lub lepszy (w bliższym okresie czasu). REA można zgłosić poprzez listę w Euroscope, na stronie https://vats.im/atm. Pilot może poprosić o REA przez eHelpDesk vIFF przez Slot Improvement Request (SIP).
+
 **Obowiązkiem kontrolera jest zapewnić odlot w okienku CTOT -5/+10**. Oznacza to, że z odpowiednim wyprzedzeniem (wspomniane 10 minut) należy przekazać zezwolenie na wypychanie lub wykołowanie ze stanowiska. Jeśli samolot dojedzie za wcześnie do pasa, np. CTOT -8, kontroler TWR musi wstrzymać się z tym odlotem. Zamiast niepotrzebnie skazywać samolot na czekanie w punkcie oczekiwania, możesz go po prostu wstrzymać na stanowisku.
 > **ATC:** LOT123, nie mogę wydać zezwolenia na uruchamianie z powodu slotu (czas), proszę o uruchamianie o (czas).<br/>
 > **ATC:** LOT123, unable to approve start-up clearance due to slot (time), request start-up at (time). 
@@ -147,6 +140,8 @@ SLC:
 Z kolei, gdy samolot przegapi swój slot musisz poprosić o i przypisać nowe EOBT dla samolotu oraz sprawdzić, czy ponownie nie zostanie mu przydzielony slot. Może być wtedy wymagany powrót na stanowisko. Gdy masz pewność, że pilot za późno zgłosił gotowość, możesz także wstrzymać go na stanowisku, jeśli ma nie wyrobić się w oknie czasowym CTOT.
 > **ATC:** LOT123, nie mogę wydać zezwolenia na uruchamianie z powodu slotu (czas), proszę o nowy slot.<br/>
 > **ATC:** LOT123, unable to approve start-up clearance due to slot expired, request a new slot.
+
+Jeśli istnieje duże prawdopodobieństwo, że samolot może nie zdążyć na swój slot, obowiązkiem pilota jest prośba o wydłużenie slota (__slot extension__). O slot extension może prosić również kontroler. Wszystkiego można dokonać przez eHelpDeks vIFF. Dla pilotów jest on dostępny przez panel VDGS, a dla kontrolerów przez stronę https://vats.im/atm.
 
 ## ETFMS
 
@@ -160,3 +155,24 @@ Wpierw kilka definicji:
 
 **Occupancy** - zdefiniowana maksymalna pojemność chwilowa sektora, czyli ile samolotów w jednym momencie się może znajdować w danej przestrzeni/sektorze.
 
+### Przepustowości sektorów
+
+Tak jak autostrady, każda przestrzeń ma swoją przepustowość. Przepustowość maksymalna jest określona na wiele sposobów. Może być ona zdefiniowana na podstawie Entries albo Occupancy, albo też obu. W rzeczywistości do tego dochodzi jeszcze traffic complexity, czyli złożoność ruchu, ponieważ loty tranzytowe wymagają o wiele mniej uwagi niż zniżające czy wznoszące się na poziom przelotowy. W zależności od tego, może się różnić pojemność w konkretnych godzinach.
+
+W Polsce, kontrola obszaru polega na obu - Entries i Occupancy. Zależnie od wielkości sektora, te pojemności będą się zmieniać: większe sektory (kombinacje) będą posiadać większe pojemności niż sektory pojedyncze, typu J czy T. Kontrola zbliżania w Polsce polega jedynie na Entries: global i arrival, czyli wejściach dowolnego ruchu do TMA oraz jednocześnie wejściach tylko przylotów. Na zbliżaniu, ruch odlatujący wymaga mniej uwagi, stąd ograniczenie wg. przylotów. Takie dane są publikowane w INOP (__Instrukcji Operacyjnej__) danego oddziału, np. w INOP ACC GAT EPWW oraz w INOP FMP Warszawa i nie są dostępne publicznie. Na VATSIM przyjmujemy szacowane limity przepustowości konkretnych sektorów. Warto zauważyć, że ruch w rzeczywistości i w naszym środowisku potrafi się czasem różnić diametralnie, gdyż nie ma sytuacji gdzie nagle 20 samolotów leci na city-pair z Warszawy do Tivatu czy co godzinę jest lot LOT010 EPKK-EPGD. Z tego powodu, nasze wartości potrafią różnić się względem świata rzeczywistego.
+
+### Proces kalkulacji i regulacji ruchu
+
+Sam proces zaczyna się już gdy pilot złoży plan lotu na VATSIM. System biorąc dane z planu lotu, w tym: trasę, poziom lotu, zasady lotu oraz czas opuszczenia stanowiska. Na podstawie ich dokonuje się kalkulacja czasu lotu oraz położenia 3D samolotu w czasie. Dzięki temu ETFMS wie kiedy dany samolot będzie wlatywać do TMA lotniska wylotowego, konkretnych sektorów kontroli obszaru nad Polską, Niemcami czy Serbią oraz o której godzinie będzie lądować na swoim lotnisku docelowym. Następnie sprawdzany jest popyt na dane przestrzenie, czyli Traffic Volumes (__TV__). Jeśli w którymś (może być wiele) sektorów nastąpi przekroczenie jego limitu przepustowości, system kalkuluje najbliższą możliwą lukę, w którą może wcisnąć dany samolot. W ten sposób obliczenia idą w drugą stronę i sprawdzany jest kalkulowany czas startu (__CTOT__) względem tej wolnej luki. W ten sposób właśnie powstają średnio lubiane przez pilotów **sloty**. Z tego powodu bardzo ważnym jest, aby każdy samolot, który posiada slot, wystartował w odpowiednim okienku czasowym CTOT -5/+10. Jest to ukłon w stronę naszych kolegów, którym zbyt dużo ruchu w sektorze może sprawić problemy oraz znacząco zmniejszyć jakość kontroli ruchu lotniczego.
+
+Warto dodać, że samoloty lecące na zasadach VFR są wyjęte z systemu i nie obowiązują ich sloty. Podobnie w rzeczywistości jest z lotami specjalnymi, typu: GARDA, HEAD, STATE, MEDICAL, które mają oczywiście najwyższy priorytet. Dodatkowo, dany lot może zostać wykluczony z systemu, też na VATSIM, za zgodą lokalnego FMP, a w rzeczywistości jeszcze NMOC Bruksela.
+
+### Zawieszenie lotu
+
+Częstym przypadkiem na VATSIM jest zawieszenie lotu, czyli flightplan suspended (FLS), o którym zostało już wspomniane wcześniej. Wyróżniamy różne typy zawieszeń:
+- FLS-NRA: Not Reported As Airborne - lot nie wystartował na czas, czyli pilot złożył plan lotu z czasem gotowości do opuszczenia stanowiska, który okazał się nie prawdziwy. Piloci czasem nie przykładają uwagi do tego ważnego punktu planu lotu i wpisują tam losową wartość, która czasem jest różna nawet o 4 godziny wstecz względem aktualnej godziny. Składając tak abstrakcyjną godzinę, system rozumie, że samolot powinien wystartować już te 4 godziny temu i automatycznie jest zawieszany z tego powodu. Wymusza to na kontrolerach przykładanie uwagi do punktu planu lotu jakim jest EOBT.
+- FLS-CDM: Triggered by CDM - samolot nie opuścił stanowiska w wyznaczonym oknie czasowym. Na lotniskach CDM jest to odpowiednik FLS-NRA. Samolot, który spóźnił się na swój TSAT więcej niż 5 minut jest automatycznie zawieszany na tej samej podstawie co powyżej.
+- FLS-MR: Mandatory Route - trasa w planie lotu jest inna od obowiązkowej na tej relacji. Zdarza się, że w przypadku dużego ruchu do jakiegoś lotniska, lokalne centrum kontroli chce by wszyscy piloci poruszali się szczególnymi trasami, zamiast przylatywać chaotycznie z każdej strony. Wymusza to na pilotach sprawdzenie jaka trasa obowiązuje na danym odcinku i wpisanie jej w plan lotu.
+- FLS-GS: Ground Stop - wstrzymanie wszystkich odlotów do danej destynacji na ziemi. Jest to rzadkie zjawisko, jednak taki ground-stop potrafi się zdarzyć czasem. Jeśli samolot nie posiada zabookowanego slota na odlot lub przylot do danego lotniska, może zostać pozbawiony możliwości lotu, by ci, którzy wcześniej zarezerwowali swoje okienko, mieli pierwszeństwo.
+
+Każdy typ FLS skutkuje natychmiastowym zakazem odlotu dla danego samolotu. Jeśli samolot otrzyma FLS przed opuszczeniem stanowiska, oznacza to, że nie może go opuścić a zezwolenie na lot nie może zostać wydane. Jeśli samolot znajduje się już w ruchu, może to oznaczać wymóg zmiany czasu EOBT przez kontrolera w planie lotu pilota poprzez listę lub chwilowego zatrzymania samolotu, usunięcia jego AOBT przez listę i ponowne nadanie EOBT. Jest to skomplikowany proces, jednak nie da się go obejść w inny sposób. Samolot z FLS nie może wystartować z lotniska.
